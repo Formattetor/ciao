@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mensa">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <link rel="apple-touch-icon" href="foto.jpg">
+  <link rel="manifest" href="manifest.json">
+  <title>Mensa Universitaria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="device-frame">
+    <!-- Schermata 1: Registrazione pasto -->
+    <div id="screen-registrazione" class="screen active">
+      <!-- Top Navigation Bar -->
+      <header class="nav-bar">
+        <button class="nav-back-btn" type="button" aria-label="Indietro">
+          <svg class="chevron-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
+        <h1 class="nav-title">Registrazione pasto</h1>
+        <div class="nav-spacer">
+          <button class="nav-fullscreen-btn" type="button" aria-label="Schermo intero" title="Schermo intero">
+            <svg class="fullscreen-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Card -->
+      <main class="content-container">
+        <div class="card card-dark">
+          <div class="photo-wrapper">
+            <img class="profile-photo" src="foto.jpg" alt="Foto Christian Ragusa">
+          </div>
+          <h2 class="student-name">CHRISTIAN RAGUSA</h2>
+          <p class="student-matricola">Matricola: 1000106738</p>
+
+          <p class="card-instruction">
+            Avvicina il tuo cellulare al lettore per<br>
+            registrare il pasto selezionato.
+          </p>
+
+          <!-- Pulsante verde Consuma pasto (stessa larghezza della barra, doppia altezza, senza barra) -->
+          <button id="btn-consuma" class="btn-consuma" type="button">
+            CONSUMA PASTO
+          </button>
+        </div>
+      </main>
+
+      <!-- Bottom Tab Bar -->
+      <nav class="bottom-tab-bar">
+        <div class="tab-item active">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2v6a3 3 0 0 1-3 3h-1m4-9v17M15 2v4M6 2v6a3 3 0 0 0 3 3h1m-4-9v17M9 2v4"></path>
+          </svg>
+          <span class="tab-label">Ristorante</span>
+        </div>
+        <div class="tab-item">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span class="tab-label">Prenota Pasto</span>
+        </div>
+        <div class="tab-item">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6" stroke-width="3"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12" stroke-width="3"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18" stroke-width="3"></line>
+          </svg>
+          <span class="tab-label">Storico pasti</span>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Schermata 2: Pasto confermato -->
+    <div id="screen-confermato" class="screen">
+      <!-- Top Navigation Bar -->
+      <header class="nav-bar">
+        <button id="btn-back-conferma" class="nav-back-btn" type="button" aria-label="Indietro">
+          <svg class="chevron-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
+        <h1 class="nav-title">Pasto confermato</h1>
+        <div class="nav-spacer">
+          <button class="nav-fullscreen-btn" type="button" aria-label="Schermo intero" title="Schermo intero">
+            <svg class="fullscreen-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Card -->
+      <main class="content-container">
+        <div class="card card-split">
+          <!-- Sezione Superiore Scura -->
+          <div class="card-split-top">
+            <div class="photo-wrapper">
+              <img class="profile-photo" src="foto.jpg" alt="Foto Christian Ragusa">
+            </div>
+            <h2 class="student-name">CHRISTIAN RAGUSA</h2>
+            
+            <div class="confirm-check-badge">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1c1c1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <p class="confirm-subtext">Pasto confermato</p>
+          </div>
+
+          <!-- Sezione Inferiore Chiara -->
+          <div class="card-split-bottom">
+            <h3 class="pasto-title">Pasto completo</h3>
+            <p class="pasto-location">CITTADELLA-5</p>
+            <p id="pasto-timestamp" class="pasto-time">18/11/2026 15:15:00</p>
+            
+            <div class="verification-badge">
+              <span id="pasto-code" class="verification-code">67QB</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Overlay di Caricamento Istantaneo (rotella 3/4 di giro) -->
+    <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
+      <div class="loading-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Modal Istruzioni Schermo Intero per iOS (Safari / Chrome) -->
+  <div id="ios-install-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Schermo Intero su iPhone</h3>
+        <button id="btn-close-modal" class="modal-close-btn" type="button" aria-label="Chiudi">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Su iPhone, per nascondere la barra di ricerca e usare l'app a schermo intero come una vera app nativa:</p>
+        
+        <div class="modal-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Tocca l'icona di <strong>Condivisione</strong> in basso su Safari (il quadrato con la freccia in alto <span class="share-icon-sym">⎋</span>).</div>
+        </div>
+
+        <div class="modal-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Scorri il menu e premi <strong>"Aggiungi alla schermata Home"</strong> ➕.</div>
+        </div>
+
+        <div class="modal-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Tocca <strong>Aggiungi</strong> in alto a destra: troverai l'icona dell'app sulla tua Home. Aprendola da lì, sarà <strong>a tutto schermo senza barra di ricerca</strong>!</div>
+        </div>
+      </div>
+      <button id="btn-modal-ok" class="btn-modal-ok" type="button">Ho capito</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
