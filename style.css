@@ -65,20 +65,6 @@ body {
   }
 }
 
-@supports (-webkit-touch-callout: none) {
-  @media (display-mode: standalone) {
-    .device-frame {
-      height: 100lvh;
-      bottom: auto;
-    }
-  }
-}
-
-.ios-standalone .device-frame {
-  height: 100lvh;
-  bottom: auto;
-}
-
 @media (min-width: 480px) {
   body {
     display: flex;
@@ -151,19 +137,19 @@ body {
   z-index: 10;
 }
 
-/* Su iPhone in modalità Home Screen (standalone), abbassa la navbar fuori dalla sfumatura scura della status bar */
+/* Su iPhone in modalità Home Screen (standalone), abbassa la navbar fuori dalla sfumatura se translucent */
 @supports (-webkit-touch-callout: none) {
   @media (display-mode: standalone) {
     .nav-bar {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
-      height: calc(52px + env(safe-area-inset-top, 0px) + 28px);
+      padding-top: calc(env(safe-area-inset-top, 0px) * 1.45);
+      height: calc(52px + env(safe-area-inset-top, 0px) * 1.45);
     }
   }
 }
 
 .ios-standalone .nav-bar {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
-  height: calc(52px + env(safe-area-inset-top, 0px) + 28px);
+  padding-top: calc(env(safe-area-inset-top, 0px) * 1.45);
+  height: calc(52px + env(safe-area-inset-top, 0px) * 1.45);
 }
 
 .nav-back-btn {

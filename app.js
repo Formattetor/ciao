@@ -128,21 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (isIOS && isStandalone) {
     document.documentElement.classList.add('ios-standalone');
-
-    const updateStandaloneHeight = () => {
-      const frame = document.querySelector('.device-frame');
-      if (!frame) return;
-      if (window.innerWidth < window.innerHeight && window.screen && window.innerHeight < window.screen.height) {
-        frame.style.height = `${window.screen.height}px`;
-        frame.style.bottom = 'auto';
-      } else {
-        frame.style.height = '';
-        frame.style.bottom = '';
-      }
-    };
-
-    updateStandaloneHeight();
-    window.addEventListener('resize', updateStandaloneHeight);
   }
 
   function isFullscreenActive() {
