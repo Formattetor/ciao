@@ -272,7 +272,7 @@ body {
 }
 
 .receipt-student-name {
-  color: #1d64bd;
+  color: #364de1;
   font-size: 17.5px;
   font-weight: 500;
   letter-spacing: 0.2px;
@@ -292,16 +292,16 @@ body {
 .receipt-title {
   color: #8f9094;
   font-size: clamp(36px, 10.5vw, 44px);
-  font-weight: 500;
+  font-weight: 550;
   line-height: 1.24;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.5px;
   margin-bottom: 20px;
 }
 
 .receipt-booking-info {
   color: #8f9094;
   font-size: 13.5px;
-  font-weight: 400;
+  font-weight: 530;
   line-height: 1.4;
   margin-bottom: 20px;
 }
@@ -345,11 +345,11 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #21a347;
+  color: #32cb60;
 }
 
 .receipt-status-icon {
-  stroke: #21a347;
+  stroke: #32cb60;
   flex-shrink: 0;
 }
 
@@ -393,7 +393,7 @@ body {
 .student-name {
   color: var(--text-name);
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 520;
   letter-spacing: 0.6px;
   margin-bottom: 6px;
 }
