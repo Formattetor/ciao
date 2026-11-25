@@ -11,21 +11,21 @@
   <link rel="apple-touch-icon" href="foto.jpg">
   <link rel="manifest" href="manifest.json">
   <title>Mensa Universitaria</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <div class="device-frame">
-    <!-- Schermata 1: Registrazione pasto -->
+    <!-- Schermata 1: Ricevuta / Registrazione pasto -->
     <div id="screen-registrazione" class="screen active">
       <!-- Top Navigation Bar -->
-      <header class="nav-bar">
+      <header class="nav-bar nav-bar-receipt">
         <button class="nav-back-btn" type="button" aria-label="Indietro">
           <svg class="chevron-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
           <span>Back</span>
         </button>
-        <h1 class="nav-title">Registrazione pasto</h1>
+        <h1 class="nav-title">Ricevuta</h1>
         <div class="nav-spacer">
           <button class="nav-fullscreen-btn" type="button" aria-label="Schermo intero" title="Schermo intero">
             <svg class="fullscreen-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -36,53 +36,40 @@
       </header>
 
       <!-- Main Content Card -->
-      <main class="content-container">
-        <div class="card card-dark">
-          <div class="photo-wrapper">
-            <img class="profile-photo" src="foto.jpg" alt="Foto Christian Ragusa">
+      <main class="content-container content-receipt">
+        <div class="receipt-wrapper">
+          <div class="receipt-user-bar">
+            <div class="receipt-photo-wrapper">
+              <img class="profile-photo" src="foto.jpg" alt="Foto Christian Ragusa">
+            </div>
+            <h2 class="receipt-student-name">CHRISTIAN RAGUSA</h2>
           </div>
-          <h2 class="student-name">CHRISTIAN RAGUSA</h2>
-          <p class="student-matricola">Matricola: 1000106738</p>
 
-          <p class="card-instruction">
-            Avvicina il tuo cellulare al lettore per<br>
-            registrare il pasto selezionato.
-          </p>
+          <div class="card receipt-card">
+            <h3 class="receipt-title">Pasto<br>completo</h3>
 
-          <!-- Pulsante verde Consuma pasto (stessa larghezza della barra, doppia altezza, senza barra) -->
-          <button id="btn-consuma" class="btn-consuma" type="button">
-            CONSUMA PASTO
-          </button>
+            <p class="receipt-booking-info">
+              Il tuo pasto è stato prenotato il <span id="booking-timestamp">25/11/2026 12:45:15</span>
+            </p>
+
+            <button id="btn-consuma" class="btn-consuma-receipt" type="button">
+              <span class="receipt-check-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#007e00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Consuma pasto</span>
+            </button>
+
+            <div class="receipt-status">
+              <svg class="receipt-status-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="receipt-status-text">Pasto prenotato</span>
+            </div>
+          </div>
         </div>
       </main>
-
-      <!-- Bottom Tab Bar -->
-      <nav class="bottom-tab-bar">
-        <div class="tab-item active">
-          <svg class="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 2v6a3 3 0 0 1-3 3h-1m4-9v17M15 2v4M6 2v6a3 3 0 0 0 3 3h1m-4-9v17M9 2v4"></path>
-          </svg>
-          <span class="tab-label">Ristorante</span>
-        </div>
-        <div class="tab-item">
-          <svg class="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-          </svg>
-          <span class="tab-label">Prenota Pasto</span>
-        </div>
-        <div class="tab-item">
-          <svg class="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <line x1="3" y1="6" x2="3.01" y2="6" stroke-width="3"></line>
-            <line x1="3" y1="12" x2="3.01" y2="12" stroke-width="3"></line>
-            <line x1="3" y1="18" x2="3.01" y2="18" stroke-width="3"></line>
-          </svg>
-          <span class="tab-label">Storico pasti</span>
-        </div>
-      </nav>
     </div>
 
     <!-- Schermata 2: Pasto confermato -->
@@ -137,9 +124,23 @@
       </main>
     </div>
 
-    <!-- Overlay di Caricamento Istantaneo (rotella 3/4 di giro) -->
+    <!-- Overlay di Caricamento (da Caricamento.jpeg) -->
     <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
-      <div class="loading-spinner"></div>
+      <div class="loading-box" role="status" aria-live="polite">
+        <svg class="loading-spinner" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="1" transform="rotate(0 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.85" transform="rotate(45 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.7" transform="rotate(90 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.55" transform="rotate(135 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.42" transform="rotate(180 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.32" transform="rotate(225 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.24" transform="rotate(270 18 18)" />
+            <rect x="16.5" y="3" width="3" height="8.5" rx="1.5" opacity="0.18" transform="rotate(315 18 18)" />
+          </g>
+        </svg>
+        <span class="loading-text">Caricamento in<br>corso...</span>
+      </div>
     </div>
   </div>
 
@@ -172,6 +173,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

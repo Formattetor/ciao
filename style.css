@@ -236,7 +236,130 @@ body {
   text-align: center;
 }
 
-/* Card Schermata 1 (Scura) */
+/* Card Schermata 1 (Ricevuta, da Anteprima 0) */
+.nav-bar-receipt {
+  background-color: #151517;
+  border-bottom: 1px solid #1e1e21;
+}
+
+.content-receipt {
+  padding: 16px 14px 24px 14px;
+}
+
+.receipt-wrapper {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #161618;
+  background-color: #080809;
+}
+
+.receipt-user-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px 0 14px;
+  background-color: #080809;
+}
+
+.receipt-photo-wrapper {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #2a2a2d;
+}
+
+.receipt-student-name {
+  color: #1d64bd;
+  font-size: 17.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+}
+
+.receipt-card {
+  background-color: var(--card-dark);
+  padding: 20px 18px 26px 18px;
+  border-radius: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.receipt-title {
+  color: #8f9094;
+  font-size: clamp(36px, 10.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: 0.2px;
+  margin-bottom: 20px;
+}
+
+.receipt-booking-info {
+  color: #8f9094;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.btn-consuma-receipt {
+  width: 100%;
+  height: 52px;
+  background-color: #007e00;
+  color: #0b0b0b;
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.btn-consuma-receipt:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.receipt-check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #0b0b0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.receipt-status {
+  margin-top: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #21a347;
+}
+
+.receipt-status-icon {
+  stroke: #21a347;
+  flex-shrink: 0;
+}
+
+.receipt-status-text {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+/* Card Schermata 1 (Scura originale mantenuta come fallback) */
 .card-dark {
   background-color: var(--card-dark);
   padding: 38px 20px 34px 20px;
@@ -584,14 +707,14 @@ body {
   opacity: 0.8;
 }
 
-/* Overlay di Caricamento Istantaneo (senza sfumature) */
+/* Overlay di Caricamento (box stile iOS da Caricamento.jpeg) */
 .loading-overlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.58);
+  background-color: rgba(0, 0, 0, 0.38);
   display: none;
   justify-content: center;
   align-items: center;
@@ -602,24 +725,44 @@ body {
   display: flex;
 }
 
+.loading-box {
+  background-color: #161618;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 22px 24px;
+  min-width: 232px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+
 .loading-spinner {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  border: 4.5px solid rgba(140, 118, 118, 0.22);
-  border-top-color: #3d3838;
-  transform: rotate(0deg);
+  width: 32px;
+  height: 32px;
+  color: #a4a4aa;
+  flex-shrink: 0;
+  display: block;
 }
 
-.loading-spinner.spin-3-4 {
-  animation: spinThreeQuarters 0.7s linear forwards;
+.loading-overlay.active .loading-spinner {
+  animation: iosSpinner 0.8s steps(8, end) infinite;
 }
 
-@keyframes spinThreeQuarters {
+.loading-text {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.1px;
+  text-align: left;
+}
+
+@keyframes iosSpinner {
   0% {
     transform: rotate(0deg);
   }
   100% {
-    transform: rotate(270deg);
+    transform: rotate(360deg);
   }
 }

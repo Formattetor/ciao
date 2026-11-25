@@ -3,11 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const screenConfermato = document.getElementById('screen-confermato');
   const btnConsuma = document.getElementById('btn-consuma');
   const btnBackConferma = document.getElementById('btn-back-conferma');
+  const bookingTimestampEl = document.getElementById('booking-timestamp');
   const pastoTimestampEl = document.getElementById('pasto-timestamp');
   const pastoCodeEl = document.getElementById('pasto-code');
   const profilePhotos = document.querySelectorAll('.profile-photo');
   const loadingOverlay = document.getElementById('loading-overlay');
-  const loadingSpinner = loadingOverlay ? loadingOverlay.querySelector('.loading-spinner') : null;
   let isProcessingMeal = false;
 
   // Generatore codice casuale: sempre 2 cifre + 2 lettere (es. 67QB)
@@ -32,6 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
   }
 
+  if (bookingTimestampEl) {
+    bookingTimestampEl.textContent = formatCurrentTimestamp();
+  }
+
   // Click su "Consuma pasto"
   btnConsuma.addEventListener('click', () => {
     if (isProcessingMeal) return;
@@ -41,17 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
     pastoTimestampEl.textContent = formatCurrentTimestamp();
     pastoCodeEl.textContent = generateVerificationCode();
 
-    // 2. Scurisce istantaneamente lo schermo e fa girare la rotella di 3/4 di giro
-    if (loadingOverlay && loadingSpinner) {
-      loadingSpinner.classList.remove('spin-3-4');
-      void loadingSpinner.offsetWidth; // Forza reset animazione per click successivi
+    // 2. Mostra il box "Caricamento in corso..." con rotella radiale
+    if (loadingOverlay) {
       loadingOverlay.classList.add('active');
-      loadingSpinner.classList.add('spin-3-4');
 
       setTimeout(() => {
         // Passaggio istantaneo alla seconda schermata senza sfumature
         loadingOverlay.classList.remove('active');
-        loadingSpinner.classList.remove('spin-3-4');
         screenRegistrazione.classList.remove('active');
         screenConfermato.classList.add('active');
         isProcessingMeal = false;
